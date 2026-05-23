@@ -1,25 +1,30 @@
 <script>
-  import "../app.css"
-  import { afterNavigate } from "$app/navigation"
-  import { onMount } from "svelte"
+	import Footer from '$lib/components/landing/Footer.svelte';
+	import Navbar from '$lib/components/landing/Navbar.svelte';
+	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import '../app.css';
+	import { Icons } from '$lib/icons/Icons';
 
-  let { children } = $props()
-
-  onMount(() => {
-    afterNavigate((nav) => {
-      if (typeof gtag === "function") {
-        gtag("event", "page_view", {
-          page_path: nav.to?.url.pathname,
-          page_location: window.location.href,
-          page_title: document.title,
-        })
-      }
-    })
-  })
+	let { children } = $props();
 </script>
 
-<div class="min-h-screen flex flex-col bg-base-100">
-  <main class="flex-grow">
-    {@render children()}
-  </main>
+<div style="min-height:100vh; background:var(--bg-base); color:var(--text-primary);">
+	<Navbar />
+
+	<main id="main-content">
+		{@render children()}
+	</main>
+
+	<Footer />
+
+	<a
+		href="https://wa.me/50212345678text=Hola%2C+quiero+información+sobre+ContaSync"
+		class="whatsapp-fab"
+		id="whatsapp-fab"
+		aria-label="Contactar por WhatsApp"
+		target="_blank"
+		rel="noopener noreferrer"
+	>
+		<FontAwesomeIcon icon={Icons.whatsapp} />
+	</a>
 </div>
