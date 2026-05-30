@@ -67,7 +67,7 @@
 </nav>
 
 <div class="mobile-menu" class:open={menuOpen} role="dialog" aria-modal="true">
-	<button class="mobile-close" aria-label="Cerrar menú" on:click={closeMenu}>✕</button>
+	<button class="mobile-close" aria-label="Cerrar menú" on:click={closeMenu}></button>
 	<nav>
 		<ul
 			style="list-style:none; display:flex; flex-direction:column; align-items:center; gap:1.75rem;"
