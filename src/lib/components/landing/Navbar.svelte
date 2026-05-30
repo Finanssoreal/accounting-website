@@ -84,7 +84,7 @@
 	<div
 		style="display:flex; flex-direction:column; gap:1rem; margin-top:2rem; width:100%; max-width:280px; padding: 0 1.5rem;"
 	>
-		<a href="/pricing" class="btn-outline" style="text-align:center;" on:click={closeMenu}
+		<a href="/pricing" class="btn-outline" style="justify-content: center;" on:click={closeMenu}
 			>Ver planes</a
 		>
 	</div>
